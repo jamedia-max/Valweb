@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Queeens Valentine ❤️</title>
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;500&display=swap');
+
+    *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+    }
+
+    body{
+    background:linear-gradient(135deg,#ff0000,#000000);
+    overflow:hidden;
+    color:white;
+    text-align:center;
+    }
+
+    /* Password Screen */
+    #lockScreen{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    }
+
+    input{
+    padding:12px;
+    border:none;
+    border-radius:25px;
+    text-align:center;
+    margin-top:15px;
+    width:250px;
+    }
+
+    button{
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    margin-top:15px;
+    cursor:pointer;
+    background:white;
+    color:#ff003c;
+    font-weight:bold;
+    transition:0.3s;
+    }
+    button:hover{
+    transform:scale(1.1);
+    background:#ffe6eb;
+    }
+
+    /* Floating hearts */
+    .heart{
+    position:fixed;
+    bottom:-20px;
+    animation:float 6s linear infinite;
+    opacity:0.7;
+    }
+    @keyframes float{
+    0%{transform:translateY(0) scale(1);}
+    100%{transform:translateY(-100vh) scale(1.5);}
+    }
+
+    /* Main content */
+    #mainContent{
+    display:none;
+    padding:50px 20px;
+    animation:fadeIn 2s ease;
+    }
+    @keyframes fadeIn{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+    }
+
+    h1{
+    font-family:'Playfair Display',serif;
+    font-size:38px;
+    margin-bottom:20px;
+    }
+
+    #gifts{
+    display:none;
+    margin-top:40px;
+    }
+
+    .gift{
+    font-size:60px;
+    margin:20px;
+    cursor:pointer;
+    transition:0.3s;
+    }
+    .gift:hover{
+    transform:scale(1.2);
+    }
+
+    /* Modal */
+    .modal{
+    position:fixed;
+    top:0; left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.8);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    }
+    .modal-content{
+    background:white;
+    color:#333;
+    padding:25px;
+    border-radius:20px;
+    width:90%;
+    max-height:90%;
+    overflow:auto;
+    animation:zoomIn 0.4s ease;
+    }
+    @keyframes zoomIn{
+    from{transform:scale(0.6);}
+    to{transform:scale(1);}
+    }
+    .close{
+    float:right;
+    font-size:22px;
+    cursor:pointer;
+    }
+
+    /* Slideshow */
+    .slide{display:none;}
+    .slide img{
+    width:100%;height: 80vh;
+    border-radius:15px;
+    }
+</style>
+</head>
+<body>
+
+<!-- PASSWORD SCREEN -->
+<div id="lockScreen">
+  <h1>🔐 Private For My Queen Only</h1>
+  <p>Enter the secret words to unlock my heart content❤️</p>
+  <input type="password" id="password" placeholder="Enter password">
+  <button onclick="checkPassword()">Unlock 💕</button>
+  <p id="error" style="margin-top:10px;color:#fff;"></p>
+</div>
+
+<!-- MAIN CONTENT -->
+<div id="mainContent">
+  <h1>Happy Valentine My Love ❤️</h1>
+  <p id="typingText"></p>
+  <button onclick="showGifts()">💌 View What I Have For You</button>
+
+  <div id="gifts">
+    <h2>Choose Your Gift 🎁</h2>
+    <span class="gift" onclick="openGift(1)">💖</span>
+    <span class="gift" onclick="openGift(2)">📸</span>
+    <span class="gift" onclick="openGift(3)">🎵</span>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">×</span>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+    /* PASSWORD CHECK */
+    function checkPassword(){
+    let pass=document.getElementById("password").value;
+    if(pass==="I love you jamedia"){
+        document.getElementById("lockScreen").style.display="none";
+        document.getElementById("mainContent").style.display="block";
+        startTyping();
+        startHearts();
+    }else{
+        document.getElementById("error").innerText="Wrong password baby 😘 Try again.";
+    }
+    }
+
+    /* TYPING EFFECT */
+    const text="From the moment you came into my life, everything became sweeter, brighter and more beautiful. You are my favorite smile, my favorite thought, and my forever Valentine. 💕";
+    let i=0;
+    function startTyping(){
+    let speed=40;
+    function type(){
+        if(i<text.length){
+        document.getElementById("typingText").innerHTML+=text.charAt(i);
+        i++;
+        setTimeout(type,speed);
+        }
+    }
+    type();
+    }
+
+    /* Floating hearts */
+    function startHearts(){
+    setInterval(()=>{
+        let heart=document.createElement("div");
+        heart.innerHTML="❤️";
+        heart.className="heart";
+        heart.style.left=Math.random()*100+"%";
+        heart.style.fontSize=Math.random()*20+20+"px";
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),6000);
+    },500);
+    }
+
+    /* Show gifts */
+    function showGifts(){
+    document.getElementById("gifts").style.display="block";
+    }
+
+    /* Open gifts */
+    function openGift(type){
+    let content="";
+
+    if(type==1){
+        content=`
+        <h2>My Flirty Valentine 💋</h2>
+        <p>
+        Baby… if loving you was a crime, I’d happily be sentenced for life.  
+        You are the reason my phone battery dies fast… because I can’t stop texting you 😘  
+        Happy Valentine’s Day my beautiful queen.  
+        I promise to kiss you in every lifetime. 💕  
+        <br><br>
+        Forever Yours,  
+        <b>Jamedia ❤️</b>
+        </p>
+        <img src="https://media.giphy.com/media/3oz8xIsloV7zOmt81G/giphy.gif" width="100%">
+        `;
+    }
+
+    if(type==2){
+        content=`
+        <h2>YOur Sweet Memories 📸</h2>
+        <div class="slide" height="315"><img src="images/pic1.jpg"></div>
+        <div class="slide"><img src="images/pic2.jpg"></div>
+        <div class="slide"><img src="images/pic3.jpg"></div>
+        <div class="slide"><img src="images/pic4.jpg"></div>
+        <div class="slide"><img src="images/pic5.jpg"></div>
+        <div class="slide"><img src="images/pic6.jpg"></div>
+        <div class="slide"><img src="images/pic7.jpg"></div>
+        <div class="slide"><img src="images/pic8.jpg"></div>
+        <br><button onclick="plusSlides()">Next ❤️</button>
+        `;
+        setTimeout(showSlides,100);
+    }
+
+    if(type==3){
+        content=`
+        <h2>Our Love Song 🎵</h2>
+        <iframe width="100%" height="315"
+        src="https://www.youtube.com/embed/NYgdDCRYnN8?enablejsapi=1"
+        frameborder="0" allowfullscreen></iframe>
+        `;
+    }
+
+    document.getElementById("modalBody").innerHTML=content;
+    document.getElementById("modal").style.display="flex";
+    }
+
+    function closeModal(){
+    document.getElementById("modal").style.display="none";
+    }
+
+    /* Slideshow */
+    let slideIndex=0;
+    function plusSlides(){
+    slideIndex++;
+    showSlides();
+    }
+    function showSlides(){
+    let slides=document.getElementsByClassName("slide");
+    if(slideIndex>=slides.length){slideIndex=0;}
+    for(let i=0;i<slides.length;i++){
+        slides[i].style.display="none";
+    }
+    slides[slideIndex].style.display="block";
+    }
+
+</script>
+
+</body>
+</html>
